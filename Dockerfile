@@ -49,8 +49,8 @@ COPY --from=certificates /etc/ssl/certs/ /etc/ssl/certs/
 COPY test/ /test/
 
 # Install dependencies and set up a sudo user without password
-RUN apt-get update \
-	&& apt-get install -y --no-install-recommends sudo curl wget ca-certificates \
+RUN apt-get -o Acquire::Retries=3 update \
+	&& apt-get -o Acquire::Retries=3 install -y --no-install-recommends sudo curl wget ca-certificates \
 	&& apt-get clean && rm -rf /var/lib/apt/lists/ \
 	&& printf "\nca_directory=/etc/ssl/certs" | tee -a /etc/wgetrc \
 	&& update-ca-certificates \
